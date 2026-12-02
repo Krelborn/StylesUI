@@ -17,11 +17,13 @@
   align-items: center;
   justify-content: center;
   gap: var(--sui-space-2, 0.5rem);
+  /* --sui-button-height and --sui-button-shadow are never declared, so an ancestor can set them for every button */
+  block-size: var(--sui-button-height, auto);
   padding: var(--sui-button-padding-y) var(--sui-button-padding-x);
   border: var(--sui-button-border-width) solid var(--sui-button-border);
   border-radius: var(--sui-button-radius);
   background-color: var(--sui-button-bg);
-  box-shadow: 0 var(--sui-button-depth) 0 var(--sui-button-lip);
+  box-shadow: var(--sui-button-shadow, 0 var(--sui-button-depth) 0 var(--sui-button-lip));
   color: var(--sui-button-fg);
   font-family: var(--sui-font-body, system-ui, sans-serif);
   font-size: var(--sui-button-font-size);
@@ -72,7 +74,7 @@
 }
 
 .button[data-variant="outline-primary"] {
-  --sui-button-fg: var(--sui-color-primary, #2563eb);
+  --sui-button-fg: var(--sui-color-primary-text, var(--sui-color-primary, #2563eb));
   --sui-button-border: var(--sui-color-primary, #2563eb);
 }
 
@@ -106,6 +108,8 @@
   --sui-button-fg: var(--sui-color-text, #111827);
   --sui-button-border: transparent;
   --sui-button-depth: 0px;
+  /* A ghost has no fill to cast a shadow, so it takes no shadow set on an ancestor */
+  --sui-button-shadow: initial;
 }
 
 .button[data-size="sm"] {
@@ -127,14 +131,14 @@
 /* Touch screens keep :hover after a tap, which would leave the button raised */
 @media (hover: hover) {
   .button:hover:not(:disabled, [data-busy]) {
-    box-shadow: 0 calc(var(--sui-button-depth) * 1.5) 0 var(--sui-button-lip);
+    box-shadow: var(--sui-button-shadow, 0 calc(var(--sui-button-depth) * 1.5) 0 var(--sui-button-lip));
     transform: translateY(calc(var(--sui-button-depth) / -2));
   }
 }
 
 /* A spring on the way down would overshoot through the lip, so only the release bounces */
 .button:active:not(:disabled, [data-busy]) {
-  box-shadow: 0 0 0 var(--sui-button-lip);
+  box-shadow: var(--sui-button-shadow, 0 0 0 var(--sui-button-lip));
   transform: translateY(var(--sui-button-depth));
   transition-duration: 120ms;
   transition-timing-function: ease-out;

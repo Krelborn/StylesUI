@@ -351,7 +351,7 @@
   .control[aria-current]:not([aria-current="false"]),
   .panelLink[aria-current]:not([aria-current="false"]) {
     background-color: var(--sui-color-primary-subtle, #edf5ff);
-    color: var(--sui-color-primary, #2563eb);
+    color: var(--sui-color-primary-text, var(--sui-color-primary, #2563eb));
     font-weight: var(--sui-font-weight-bold, 700);
   }
 

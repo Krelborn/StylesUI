@@ -1,10 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ComponentPropsWithRef, JSX, MouseEvent } from "react";
 import { useState } from "react";
-import { expect, userEvent } from "storybook/test";
+import { expect, userEvent, waitFor } from "storybook/test";
 
 import { accessibleNameArgTypes, childrenArgType } from "../../docs/argTypes";
+import { withCustomProperties } from "../../layout";
 import { focusRingContrast, resolvedColor, textContrast } from "../../test/colorContrast";
+import { trustedInput } from "../../test/trustedInput";
 import { Box } from "../Box";
 import { Counter } from "../Counter";
 import { Text } from "../Text";
@@ -165,6 +167,65 @@ export const Default: Story = {
     await expect(bar.transform).toBe("matrix(1, 0, 0, 1, 0, 0)");
     await expect(bar.backgroundColor).toBe(resolvedColor(current, "var(--sui-color-primary)"));
     await expect(textContrast(canvas.getByRole("link", { name: "Theming" }))).toBeGreaterThanOrEqual(4.5);
+  },
+};
+
+/**
+ * The `--sui-nav-list-*` tokens, set on an ancestor, restyle every list inside it: here the current item is a neutral
+ * tint in regular body text with no bar, hovering tints nothing, and corners are larger. Counts are `plain`, in their
+ * tone's text colour. Without the bar and the weight, the tint is the only cue on screen, so keep one of them where the
+ * tint is faint.
+ */
+export const RestyledItems: Story = {
+  render: (args) => (
+    <Box
+      style={withCustomProperties(
+        {
+          "--sui-nav-list-current-bg": "var(--sui-color-secondary-subtle)",
+          "--sui-nav-list-current-fg": "var(--sui-color-text)",
+          "--sui-nav-list-current-font-weight": "var(--sui-font-weight-regular)",
+          "--sui-nav-list-current-indicator": "transparent",
+          "--sui-nav-list-item-hover-bg": "transparent",
+          "--sui-nav-list-item-radius": "var(--sui-radius-lg)",
+        },
+        { inlineSize: "14rem" }
+      )}
+    >
+      <NavList {...args}>
+        <NavListItem href="#inbox" trailing={<Counter count={4} variant="plain" />} aria-current="page">
+          Inbox
+        </NavListItem>
+        <NavListItem
+          href="#needs-you"
+          trailing={<Counter count={2} tone="primary" variant="plain" />}
+          data-testid="needs-you"
+        >
+          Needs you
+        </NavListItem>
+      </NavList>
+    </Box>
+  ),
+  play: async ({ canvas }) => {
+    const current = canvas.getByRole("link", { name: /Inbox/ });
+    const other = canvas.getByTestId("needs-you");
+    const style = getComputedStyle(current);
+    const input = trustedInput();
+
+    await expect(style.backgroundColor).toBe(resolvedColor(current, "var(--sui-color-secondary-subtle)"));
+    await expect(style.color).toBe(resolvedColor(current, "var(--sui-color-text)"));
+    await expect(Number(style.fontWeight)).toBe(400);
+    await expect(style.borderTopLeftRadius).toBe(style.getPropertyValue("--sui-radius-lg").trim());
+    await expect(getComputedStyle(current, "::before").backgroundColor).toBe("rgba(0, 0, 0, 0)");
+    await expect(textContrast(current)).toBeGreaterThanOrEqual(4.5);
+    await expect(textContrast(canvas.getByText("4"))).toBeGreaterThanOrEqual(4.5);
+    await expect(textContrast(canvas.getByText("2"))).toBeGreaterThanOrEqual(4.5);
+
+    if (input !== null) {
+      await input.hoverByTestId("needs-you");
+      await waitFor(() => expect(other.matches(":hover")).toBe(true));
+      await Promise.all(other.getAnimations().map((animation) => animation.finished));
+      await expect(getComputedStyle(other).backgroundColor).toBe("rgba(0, 0, 0, 0)");
+    }
   },
 };
 

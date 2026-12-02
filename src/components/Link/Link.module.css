@@ -2,7 +2,7 @@
   /* A component given in `as` is not rendered through Box, which sets this for an anchor */
   box-sizing: border-box;
   /* --sui-link-color is never declared here, so an ancestor can set it for every link inside it */
-  color: var(--sui-link-color, var(--sui-color-primary, #2563eb));
+  color: var(--sui-link-color, var(--sui-color-primary-text, var(--sui-color-primary, #2563eb)));
   font: inherit;
   text-decoration-line: underline;
   text-decoration-thickness: var(--sui-border-width, 1px);

@@ -36,7 +36,8 @@
   min-block-size: 1.75rem;
   padding: var(--sui-space-1, 0.25rem) var(--sui-space-2, 0.5rem);
   border: 0;
-  border-radius: var(--sui-radius-md, 4px);
+  /* The --sui-nav-list-* tokens are never declared here, so an ancestor can set them for every list inside it */
+  border-radius: var(--sui-nav-list-item-radius, var(--sui-radius-md, 4px));
   background-color: transparent;
   color: var(--sui-color-text, #111827);
   font: inherit;
@@ -50,13 +51,13 @@
 }
 
 .item:hover {
-  background-color: var(--sui-color-secondary-subtle, #f3f4f6);
+  background-color: var(--sui-nav-list-item-hover-bg, var(--sui-color-secondary-subtle, #f3f4f6));
 }
 
 .item[aria-current]:not([aria-current="false"]) {
-  background-color: var(--sui-color-primary-subtle, #edf5ff);
-  color: var(--sui-color-primary, #2563eb);
-  font-weight: var(--sui-font-weight-bold, 700);
+  background-color: var(--sui-nav-list-current-bg, var(--sui-color-primary-subtle, #edf5ff));
+  color: var(--sui-nav-list-current-fg, var(--sui-color-primary-text, var(--sui-color-primary, #2563eb)));
+  font-weight: var(--sui-nav-list-current-font-weight, var(--sui-font-weight-bold, 700));
 }
 
 .item::before {
@@ -65,7 +66,7 @@
   inset-inline-start: 0;
   inline-size: calc(var(--sui-border-width, 1px) * 2);
   border-radius: var(--sui-radius-full, 9999px);
-  background-color: var(--sui-color-primary, #2563eb);
+  background-color: var(--sui-nav-list-current-indicator, var(--sui-color-primary, #2563eb));
   content: "";
   transform: scaleY(0);
   transition: transform 120ms ease-out;
@@ -103,7 +104,10 @@
   }
 }
 
-/* Forced colours replace every colour that is not a system colour, which would hide the current item's bar */
+/*
+ * Forced colours replace every colour that is not a system colour, which would hide the current item's bar. The bar is
+ * then the only cue besides the weight, so it shows even where --sui-nav-list-current-indicator hides it.
+ */
 @media (forced-colors: active) {
   .item[aria-current]:not([aria-current="false"])::before {
     background-color: Highlight;

@@ -56,7 +56,7 @@
 
 .badge[data-tone="primary"][data-variant="subtle"] {
   --sui-badge-bg: var(--sui-color-primary-subtle, #edf5ff);
-  --sui-badge-fg: var(--sui-color-primary, #2563eb);
+  --sui-badge-fg: var(--sui-color-primary-text, var(--sui-color-primary, #2563eb));
 }
 
 .badge[data-tone="success"][data-variant="solid"] {

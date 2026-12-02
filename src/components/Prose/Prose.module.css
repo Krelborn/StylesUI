@@ -103,7 +103,7 @@
 }
 
 :where(.prose) a {
-  color: var(--sui-link-color, var(--sui-color-primary, #2563eb));
+  color: var(--sui-link-color, var(--sui-color-primary-text, var(--sui-color-primary, #2563eb)));
   text-decoration-line: underline;
   text-decoration-thickness: var(--sui-border-width, 1px);
   text-underline-offset: 0.2em;

@@ -66,6 +66,25 @@ A theme sets shape (radius, borders, shadows, spacing, motion and fonts) and a p
 
 `Theme` sets `data-sui-theme`, `data-sui-palette` and `data-sui-mode` attributes; `styles.css` paints the background, text colour and font of any element carrying them, so you can also put them on any element yourself, e.g. `<html data-sui-theme="playful" data-sui-mode="dark">`, and it behaves the same way. To customise, override `--sui-*` custom properties. Semantic tokens such as `--sui-color-primary` can be overridden on any element, since components read them directly. Form controls, popovers and code chips read their own layer tokens (`--sui-color-field`, `--sui-color-overlay` and `--sui-color-sunken`), so `--sui-color-background` recolours only the page and `--sui-color-surface` only panels such as `Card`. Base tokens others are built from — `--sui-space-unit`, ramp steps like `--sui-blue-600`, the palette's `--sui-color-ink`, `--sui-color-shadow-soft` and `--sui-color-shadow-hard`, and the theme's `--sui-control-outline`, `--sui-shadow-hardness` and `--sui-shadow-sm-offset` — only take effect when overridden on `:root` or an element with `data-sui-theme` or `data-sui-palette`, since that's where the derived tokens (`--sui-space-*`, `--sui-color-control-border`, `--sui-color-shadow`, `--sui-shadow-sm`, the semantic colours) resolve their `var()`s.
 
+### Component tokens
+
+These component tokens are read but never declared, so setting one on any element restyles every component inside it. Each defaults to the value in brackets, so leaving it unset changes nothing. Component tokens that a component or its variants declare themselves, such as `--sui-button-bg` and `--sui-alert-bg`, are set on the component.
+
+- Primary text: `--sui-color-primary-text` (`--sui-color-primary`), the colour of primary text such as links, an `outline-primary` Button's text, a primary subtle Badge, a primary plain Counter and a current NavList item. Primary fills and borders keep `--sui-color-primary`.
+- Alert: `--sui-alert-border-width` (`--sui-border-width`) and `--sui-alert-border-color` (the tone's text colour).
+- AvatarGroup: `--sui-avatar-group-ring` (`--sui-color-background`) and `--sui-avatar-group-ring-width` (2px).
+- Button and IconButton: `--sui-button-height` (`auto`; an IconButton takes it as its width too) and `--sui-button-shadow` (the theme's lip; a ghost Button takes none).
+- Link and Prose: `--sui-link-color` (`--sui-color-primary-text`).
+- Listbox: `--sui-listbox-selection` (`--sui-color-primary`) and `--sui-listbox-on-selection` (`--sui-color-on-primary`) with focus; `--sui-listbox-inactive-selection` (`--sui-color-primary-subtle`), `--sui-listbox-on-inactive-selection` (`--sui-color-primary-text`) and `--sui-listbox-inactive-selection-bar` (`--sui-color-primary`) without; `--sui-listbox-selection-bar-width` (twice `--sui-border-width`; `0px` removes the bar), `--sui-listbox-option-hover-bg` (`--sui-color-secondary-subtle`) and `--sui-listbox-option-radius` (`--sui-radius-md`).
+- Menus: `--sui-menu-highlight` (`--sui-color-secondary-subtle`), `--sui-menu-on-highlight` (`--sui-color-text`), `--sui-menu-danger-highlight` (`--sui-color-danger-subtle`) and `--sui-menu-max-block-size` (24rem).
+- NavList: `--sui-nav-list-current-bg` (`--sui-color-primary-subtle`), `--sui-nav-list-current-fg` (`--sui-color-primary-text`), `--sui-nav-list-current-font-weight` (`--sui-font-weight-bold`), `--sui-nav-list-current-indicator` (`--sui-color-primary`, the current item's bar; `transparent` hides it outside forced colours), `--sui-nav-list-item-hover-bg` (`--sui-color-secondary-subtle`) and `--sui-nav-list-item-radius` (`--sui-radius-md`).
+- Popover and Tooltip: `--sui-popover-max-width` and `--sui-tooltip-max-width` (20rem).
+- Prose: `--sui-prose-line-height` (`--sui-line-height-normal`).
+- SegmentedControl: `--sui-segmented-control-bg` (`transparent`), `--sui-segmented-control-border` (`--sui-color-input-border`), `--sui-segment-selected-bg` (`--sui-color-primary`), `--sui-segment-selected-fg` (`--sui-color-on-primary`) and `--sui-segment-selected-shadow` (the theme's lip).
+- StatusDot: `--sui-status-dot-color` (the tone's colour).
+
+A token you set replaces a colour pairing StylesUI checks for contrast, so check the new pairing yourself.
+
 The `playful` theme uses Fredoka for headings and Nunito for body text. They're self-hosted and kept out of `styles.css`, so import them alongside it if you use playful; without them it falls back to the system's rounded font:
 
 ```tsx

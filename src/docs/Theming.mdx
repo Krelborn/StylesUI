@@ -171,6 +171,28 @@ the element it is set on. `Alert` sets it so the links inside take the alert's t
 }
 ```
 
+`--sui-color-primary-text` recolours primary-coloured text, such as links, an `outline-primary`
+Button's text and a current NavList item, and leaves primary fills and borders alone. It defaults
+to `--sui-color-primary`, so set it when your primary fill is too light to read as text:
+
+```css
+.app {
+  --sui-color-primary-text: light-dark(var(--sui-blue-700), var(--sui-blue-300));
+}
+```
+
+Some component tokens are read but never declared, like `--sui-link-color`, so they restyle every
+component inside the element they are set on. The README lists them. For example, a sidebar with a
+neutral current item and no bar:
+
+```css
+.sidebar {
+  --sui-nav-list-current-bg: var(--sui-color-secondary-subtle);
+  --sui-nav-list-current-fg: var(--sui-color-text);
+  --sui-nav-list-current-indicator: transparent;
+}
+```
+
 Base tokens that others are built from only take effect where the tokens built from them resolve:
 
 - Ramp steps, `--sui-space-unit`, the palette inputs `--sui-color-ink`, `--sui-color-shadow-soft`

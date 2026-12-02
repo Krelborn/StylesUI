@@ -24,6 +24,7 @@ import { MoreVerticalIcon } from "./MoreVerticalIcon";
 import { PaletteIcon } from "./PaletteIcon";
 import { RefreshIcon } from "./RefreshIcon";
 import { RemoveIcon } from "./RemoveIcon";
+import { SearchIcon } from "./SearchIcon";
 import { SendIcon } from "./SendIcon";
 
 interface GalleryIcon {
@@ -53,6 +54,7 @@ const icons: GalleryIcon[] = [
   { Component: PaletteIcon, name: "PaletteIcon" },
   { Component: RefreshIcon, name: "RefreshIcon" },
   { Component: RemoveIcon, name: "RemoveIcon" },
+  { Component: SearchIcon, name: "SearchIcon" },
   { Component: SendIcon, name: "SendIcon" },
 ];
 
@@ -82,6 +84,7 @@ const meta = {
     PaletteIcon,
     RefreshIcon,
     RemoveIcon,
+    SearchIcon,
     SendIcon,
   },
   parameters: {

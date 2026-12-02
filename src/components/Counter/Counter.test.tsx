@@ -72,6 +72,13 @@ describe("Counter", () => {
     expect(screen.getByText("3")).toHaveAttribute("data-variant", variant);
   });
 
+  it("must show the count in its tone when the variant is plain", () => {
+    render(<Counter count={3} max={2} tone="primary" variant="plain" />);
+
+    const counter = screen.getByText("2+");
+    expect(counter).toHaveAttribute("data-tone", "primary");
+  });
+
   it("must forward native props when they are given", () => {
     render(<Counter count={3} id="unread-count" />);
 
