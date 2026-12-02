@@ -1,16 +1,17 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
-import { textContrast } from "../../test/colorContrast";
-import type { BadgeTone, BadgeVariant } from "../Badge";
+import { resolvedColor, textContrast } from "../../test/colorContrast";
+import type { BadgeTone } from "../Badge";
 import { Cluster } from "../Cluster";
 import { Stack } from "../Stack";
 import { Text } from "../Text";
 
+import type { CounterVariant } from "./Counter";
 import { Counter } from "./Counter";
 
 const tones: BadgeTone[] = ["danger", "info", "neutral", "primary", "success", "warning"];
-const variants: BadgeVariant[] = ["solid", "subtle"];
+const variants: CounterVariant[] = ["solid", "subtle", "plain"];
 
 const meta = {
   title: "Feedback/Counter",
@@ -41,7 +42,8 @@ export const Default: Story = {
 };
 
 /**
- * Every tone in both variants, in Badge's colours. Each count keeps 4.5:1 text contrast.
+ * Every tone in each variant: `solid` and `subtle` in Badge's colours, and `plain` in the tone's text colour. Each count
+ * keeps 4.5:1 text contrast.
  */
 export const Tones: Story = {
   render: () => (
@@ -65,6 +67,30 @@ export const Tones: Story = {
         await expect(textContrast(counter), `${tone} ${variant}`).toBeGreaterThanOrEqual(4.5);
       }
     }
+  },
+};
+
+/**
+ * `plain` draws the count with no pill: no fill, border or padding, in its tone's text colour, muted for `neutral`, so
+ * a list of counts can mark the urgent ones in the primary text colour
+ */
+export const Plain: Story = {
+  render: () => (
+    <Cluster>
+      <Counter count={12} variant="plain" />
+      <Counter count={3} tone="primary" variant="plain" />
+    </Cluster>
+  ),
+  play: async ({ canvas }) => {
+    const neutral = canvas.getByText("12");
+    const primary = canvas.getByText("3");
+    const style = getComputedStyle(neutral);
+
+    await expect(style.backgroundColor).toBe("rgba(0, 0, 0, 0)");
+    await expect(style.borderTopColor).toBe("rgba(0, 0, 0, 0)");
+    await expect(style.paddingInlineStart).toBe("0px");
+    await expect(style.color).toBe(resolvedColor(neutral, "var(--sui-color-text-muted)"));
+    await expect(getComputedStyle(primary).color).toBe(resolvedColor(primary, "var(--sui-color-primary)"));
   },
 };
 

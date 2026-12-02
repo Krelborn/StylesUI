@@ -1,5 +1,7 @@
 /* [data-size], which every Button has, puts this rule above Button's base padding whichever stylesheet loads first */
 .iconButton[data-size] {
+  /* As wide as a --sui-button-height makes it tall, so it stays square */
+  inline-size: var(--sui-button-height, auto);
   padding: var(--sui-button-padding-y);
 }
 

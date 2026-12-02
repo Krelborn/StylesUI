@@ -9,6 +9,11 @@ import { VisuallyHidden } from "../VisuallyHidden";
 import styles from "./Counter.module.css";
 
 /**
+ * Counter styles: Badge's variants, or `plain`, the count in its tone's text colour with no fill, border or padding
+ */
+export type CounterVariant = BadgeVariant | "plain";
+
+/**
  * Props for `Counter`: its own props plus every `span` prop except `children`
  */
 export interface CounterProps extends Omit<BoxProps<"span">, "as" | "children" | "dangerouslySetInnerHTML"> {
@@ -38,9 +43,10 @@ export interface CounterProps extends Omit<BoxProps<"span">, "as" | "children" |
   tone?: BadgeTone;
 
   /**
-   * Style, from Badge's variants. Defaults to `subtle`.
+   * Style: Badge's `solid` or `subtle`, or `plain`, which draws the count in its tone's text colour (muted text for
+   * `neutral`, `--sui-color-primary-text` for `primary`) with no fill, border or padding. Defaults to `subtle`.
    */
-  variant?: BadgeVariant;
+  variant?: CounterVariant;
 }
 
 /**
@@ -67,7 +73,12 @@ export function Counter({
   const shownCount = overMax ? max : count;
 
   return (
-    <Badge {...rest} className={clsx(styles.counter, className)} tone={tone} variant={variant}>
+    <Badge
+      {...rest}
+      className={clsx(styles.counter, variant === "plain" && styles.plain, className)}
+      tone={tone}
+      variant={variant === "plain" ? "subtle" : variant}
+    >
       {overMax || capped ? `${shownCount}+` : shownCount}
       {hiddenSuffix !== undefined && <VisuallyHidden>{` ${hiddenSuffix}`}</VisuallyHidden>}
     </Badge>

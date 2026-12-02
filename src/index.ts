@@ -27,7 +27,7 @@ export type { AutocompleteProps, ComboboxOptionProps, ComboboxProps } from "./co
 export { useContextMenu } from "./components/ContextMenu";
 export type { UseContextMenuOptions, UseContextMenuResult } from "./components/ContextMenu";
 export { Counter } from "./components/Counter";
-export type { CounterProps } from "./components/Counter";
+export type { CounterProps, CounterVariant } from "./components/Counter";
 export { Cover } from "./components/Cover";
 export type { CoverProps } from "./components/Cover";
 export { Divider } from "./components/Divider";
@@ -57,6 +57,7 @@ export {
   PaletteIcon,
   RefreshIcon,
   RemoveIcon,
+  SearchIcon,
   SendIcon,
 } from "./components/Icon";
 export type { IconProps } from "./components/Icon";

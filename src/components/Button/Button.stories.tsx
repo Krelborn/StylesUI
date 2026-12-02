@@ -3,6 +3,7 @@ import type { JSX } from "react";
 import { expect, fn, userEvent, waitFor } from "storybook/test";
 
 import { childrenArgType } from "../../docs/argTypes";
+import { withCustomProperties } from "../../layout";
 import { distinctFillContrast, fillContrast, focusRingContrast, textContrast } from "../../test/colorContrast";
 import type { TrustedInput } from "../../test/trustedInput";
 import { trustedInput } from "../../test/trustedInput";
@@ -327,6 +328,54 @@ export const Sizes: Story = {
       <Button size="lg">Large</Button>
     </Box>
   ),
+};
+
+/**
+ * `--sui-button-height` and `--sui-button-shadow`, set on an ancestor, give every button inside it a fixed height,
+ * with its content centred, and a shadow in place of the theme's lip, kept on hover and press. A ghost button takes no
+ * shadow. A height below 24px needs room around each button to meet WCAG 2.5.8's target size.
+ */
+export const HeightAndShadow: Story = {
+  render: () => (
+    <Row
+      align="center"
+      gap={2}
+      style={withCustomProperties(
+        { "--sui-button-height": "1.5rem", "--sui-button-shadow": "0 1px 2px rgb(0 0 0 / 0.3)" },
+        undefined
+      )}
+    >
+      <Button size="sm" data-testid="primary">
+        Primary
+      </Button>
+      <Button size="sm" variant="secondary">
+        Secondary
+      </Button>
+      <Button size="sm" variant="ghost" data-testid="ghost">
+        Ghost
+      </Button>
+    </Row>
+  ),
+  play: async ({ canvas }) => {
+    const shadow = "rgba(0, 0, 0, 0.3) 0px 1px 2px 0px";
+    const primary = canvas.getByTestId("primary");
+    const ghost = canvas.getByTestId("ghost");
+    const input = trustedInput();
+
+    for (const button of canvas.getAllByRole("button")) {
+      await expect(button.getBoundingClientRect().height, `${button.textContent} height`).toBe(24);
+      await expect(textContrast(button), `${button.textContent} text contrast`).toBeGreaterThanOrEqual(4.5);
+    }
+
+    await expect(getComputedStyle(primary).boxShadow).toBe(shadow);
+    await expect(getComputedStyle(ghost).boxShadow).not.toBe(shadow);
+
+    if (input !== null) {
+      await input.hoverByTestId("primary");
+      await settledFill(primary, ":hover");
+      await expect(getComputedStyle(primary).boxShadow).toBe(shadow);
+    }
+  },
 };
 
 /**

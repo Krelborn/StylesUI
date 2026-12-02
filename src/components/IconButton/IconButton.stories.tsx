@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent } from "storybook/test";
 
+import { withCustomProperties } from "../../layout";
 import { focusRingContrast } from "../../test/colorContrast";
 import type { ButtonSize, ButtonVariant } from "../Button";
 import { Cluster } from "../Cluster";
@@ -9,6 +10,8 @@ import { RefreshIcon } from "../Icon";
 import { IconButton } from "./IconButton";
 
 const sizes: ButtonSize[] = ["sm", "md", "lg"];
+
+const fixedHeightSizes: ButtonSize[] = ["sm", "md"];
 // A Record needs every ButtonVariant as a key, so a new variant fails to compile until it is shown here
 const shownVariants: Record<ButtonVariant, true> = {
   ghost: true,
@@ -143,6 +146,28 @@ export const Sizes: Story = {
       await expect(height, `${size} is taller than the size before it`).toBeGreaterThan(smallerHeight);
 
       smallerHeight = height;
+    }
+  },
+};
+
+/**
+ * `--sui-button-height`, set on an ancestor, sets the width too, so the button stays square. Its icon keeps its size,
+ * so pick a height the icon fits in.
+ */
+export const FixedHeight: Story = {
+  render: (args) => (
+    <Cluster style={withCustomProperties({ "--sui-button-height": "1.75rem" }, undefined)}>
+      {fixedHeightSizes.map((size) => (
+        <IconButton {...args} key={size} label={`Refresh ${size}`} size={size} />
+      ))}
+    </Cluster>
+  ),
+  play: async ({ canvas }) => {
+    for (const size of fixedHeightSizes) {
+      const { height, width } = canvas.getByRole("button", { name: `Refresh ${size}` }).getBoundingClientRect();
+
+      await expect(height, `${size} height`).toBe(28);
+      await expect(width, `${size} width`).toBe(28);
     }
   },
 };

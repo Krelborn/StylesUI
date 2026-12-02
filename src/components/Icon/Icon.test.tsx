@@ -10,6 +10,7 @@ import minusArtwork from "lucide-static/icons/minus.svg?raw";
 import paletteArtwork from "lucide-static/icons/palette.svg?raw";
 import plusArtwork from "lucide-static/icons/plus.svg?raw";
 import refreshArtwork from "lucide-static/icons/refresh-cw.svg?raw";
+import searchArtwork from "lucide-static/icons/search.svg?raw";
 import sendHorizontalArtwork from "lucide-static/icons/send-horizontal.svg?raw";
 import sunMoonArtwork from "lucide-static/icons/sun-moon.svg?raw";
 import trashArtwork from "lucide-static/icons/trash-2.svg?raw";
@@ -32,6 +33,7 @@ import { MoreVerticalIcon } from "./MoreVerticalIcon";
 import { PaletteIcon } from "./PaletteIcon";
 import { RefreshIcon } from "./RefreshIcon";
 import { RemoveIcon } from "./RemoveIcon";
+import { SearchIcon } from "./SearchIcon";
 import { SendIcon } from "./SendIcon";
 
 const icons = [
@@ -49,6 +51,7 @@ const icons = [
   { Component: PaletteIcon, artwork: paletteArtwork, name: "PaletteIcon" },
   { Component: RefreshIcon, artwork: refreshArtwork, name: "RefreshIcon" },
   { Component: RemoveIcon, artwork: minusArtwork, name: "RemoveIcon" },
+  { Component: SearchIcon, artwork: searchArtwork, name: "SearchIcon" },
   { Component: SendIcon, artwork: sendHorizontalArtwork, name: "SendIcon" },
 ];
 

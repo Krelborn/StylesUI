@@ -3,9 +3,13 @@ import type { ComponentPropsWithRef, JSX, MouseEvent } from "react";
 import { expect, fn, userEvent } from "storybook/test";
 
 import { childrenArgType } from "../../docs/argTypes";
-import { focusRingContrast } from "../../test/colorContrast";
+import { withCustomProperties } from "../../layout";
+import { focusRingContrast, resolvedColor, textContrast } from "../../test/colorContrast";
+import { Badge } from "../Badge";
 import { Box } from "../Box";
+import { Button } from "../Button";
 import { Cluster } from "../Cluster";
+import { Counter } from "../Counter";
 import { Stack } from "../Stack";
 import { Text } from "../Text";
 
@@ -149,6 +153,44 @@ export const CurrentPage: Story = {
     const components = canvas.getByRole("link", { current: "page", name: "Components" });
 
     await expect(fontWeight(components)).toBeGreaterThan(fontWeight(overview));
+  },
+};
+
+/**
+ * `--sui-color-primary-text`, set on an ancestor, recolours the primary text inside it, which defaults to
+ * `--sui-color-primary`: a Link, an `outline-primary` Button's text, a primary subtle Badge and a primary plain
+ * Counter. Fills and borders keep `--sui-color-primary`, so an app whose primary fill is too light for text can darken
+ * only its text.
+ */
+export const PrimaryText: Story = {
+  render: () => (
+    <Cluster
+      align="center"
+      style={withCustomProperties({ "--sui-color-primary-text": "var(--sui-color-primary-hover)" }, undefined)}
+    >
+      <Link href="#docs">Read the docs</Link>
+      <Button variant="outline-primary">Outline</Button>
+      <Badge tone="primary">Badge</Badge>
+      <Counter count={7} tone="primary" variant="plain" />
+    </Cluster>
+  ),
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole("button", { name: "Outline" });
+    const texts = [
+      canvas.getByRole("link", { name: "Read the docs" }),
+      button,
+      canvas.getByText("Badge"),
+      canvas.getByText("7"),
+    ];
+
+    for (const text of texts) {
+      await expect(getComputedStyle(text).color, text.textContent ?? "").toBe(
+        resolvedColor(text, "var(--sui-color-primary-hover)")
+      );
+      await expect(textContrast(text), text.textContent ?? "").toBeGreaterThanOrEqual(4.5);
+    }
+
+    await expect(getComputedStyle(button).borderTopColor).toBe(resolvedColor(button, "var(--sui-color-primary)"));
   },
 };
 

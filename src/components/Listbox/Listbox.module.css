@@ -16,8 +16,10 @@
 .option {
   position: relative;
   padding: var(--sui-space-2, 0.5rem);
-  padding-inline-start: calc(var(--sui-space-2, 0.5rem) + var(--sui-border-width, 1px) * 2);
-  border-radius: var(--sui-radius-md, 4px);
+  padding-inline-start: calc(
+    var(--sui-space-2, 0.5rem) + var(--sui-listbox-selection-bar-width, calc(var(--sui-border-width, 1px) * 2))
+  );
+  border-radius: var(--sui-listbox-option-radius, var(--sui-radius-md, 4px));
   color: var(--sui-color-text, #111827);
   cursor: default;
   scroll-margin-block: calc(var(--sui-focus-ring-width, 2px) + 2px);
@@ -31,18 +33,18 @@
   position: absolute;
   inset-block: var(--sui-space-1, 0.25rem);
   inset-inline-start: 0;
-  inline-size: calc(var(--sui-border-width, 1px) * 2);
+  inline-size: var(--sui-listbox-selection-bar-width, calc(var(--sui-border-width, 1px) * 2));
   border-radius: var(--sui-radius-full, 9999px);
   background-color: transparent;
   content: "";
 }
 
 .option:hover:not([aria-selected="true"], [aria-disabled="true"]) {
-  background-color: var(--sui-color-secondary-subtle, #f3f4f6);
+  background-color: var(--sui-listbox-option-hover-bg, var(--sui-color-secondary-subtle, #f3f4f6));
 }
 
 /*
- * The selection tokens are never declared here, so an ancestor can set them, such as an app while its window is
+ * The --sui-listbox-* tokens are never declared here, so an ancestor can set them, such as an app while its window is
  * inactive. Muted text and status dots inside take the selection's text colour, which keeps their contrast on it.
  */
 .option[aria-selected="true"] {
@@ -50,7 +52,7 @@
   --sui-status-dot-color: currentColor;
 
   background-color: var(--sui-listbox-inactive-selection, var(--sui-color-primary-subtle, #edf5ff));
-  color: var(--sui-listbox-on-inactive-selection, var(--sui-color-primary, #2563eb));
+  color: var(--sui-listbox-on-inactive-selection, var(--sui-color-primary-text, var(--sui-color-primary, #2563eb)));
 }
 
 .option[aria-selected="true"]::before {

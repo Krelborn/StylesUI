@@ -9,3 +9,33 @@
   line-height: 1;
   white-space: nowrap;
 }
+
+/* [data-tone][data-variant], which every Counter has, puts these rules above Badge's tone rules */
+.counter.plain[data-tone][data-variant] {
+  --sui-badge-bg: transparent;
+  --sui-badge-border: transparent;
+  --sui-badge-fg: var(--sui-color-text-muted, #4b5563);
+
+  min-inline-size: 0;
+  padding: 0;
+}
+
+.counter.plain[data-tone="danger"][data-variant] {
+  --sui-badge-fg: var(--sui-color-danger-text, #b91c1c);
+}
+
+.counter.plain[data-tone="info"][data-variant] {
+  --sui-badge-fg: var(--sui-color-info-text, #4338ca);
+}
+
+.counter.plain[data-tone="primary"][data-variant] {
+  --sui-badge-fg: var(--sui-color-primary-text, var(--sui-color-primary, #2563eb));
+}
+
+.counter.plain[data-tone="success"][data-variant] {
+  --sui-badge-fg: var(--sui-color-success-text, #166534);
+}
+
+.counter.plain[data-tone="warning"][data-variant] {
+  --sui-badge-fg: var(--sui-color-warning-text, #854d0e);
+}

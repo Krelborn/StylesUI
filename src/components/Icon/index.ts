@@ -13,4 +13,5 @@ export { MoreVerticalIcon } from "./MoreVerticalIcon";
 export { PaletteIcon } from "./PaletteIcon";
 export { RefreshIcon } from "./RefreshIcon";
 export { RemoveIcon } from "./RemoveIcon";
+export { SearchIcon } from "./SearchIcon";
 export { SendIcon } from "./SendIcon";

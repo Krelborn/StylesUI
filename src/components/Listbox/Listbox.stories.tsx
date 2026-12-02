@@ -6,6 +6,7 @@ import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { accessibleNameArgTypes, childrenArgType } from "../../docs/argTypes";
 import { withCustomProperties } from "../../layout";
 import { focusRingContrast, resolvedColor, textContrast } from "../../test/colorContrast";
+import { trustedInput } from "../../test/trustedInput";
 import { Avatar } from "../Avatar";
 import { Badge } from "../Badge";
 import { Box } from "../Box";
@@ -419,6 +420,52 @@ export const InactiveWindow: Story = {
     await waitForTransitions(selected);
     await expect(getComputedStyle(selected).backgroundColor).toBe(unfocusedBackground);
     await expect(textContrast(selected)).toBeGreaterThanOrEqual(4.5);
+  },
+};
+
+/**
+ * `--sui-listbox-selection-bar-width`, `--sui-listbox-option-hover-bg` and `--sui-listbox-option-radius`, set on an
+ * ancestor, restyle every option inside it: here with no selection bar or room for it, no hover tint and larger corners
+ */
+export const RestyledOptions: Story = {
+  render: (args) => (
+    <Box
+      style={withCustomProperties(
+        {
+          "--sui-listbox-option-hover-bg": "transparent",
+          "--sui-listbox-option-radius": "var(--sui-radius-lg)",
+          "--sui-listbox-selection-bar-width": "0px",
+        },
+        undefined
+      )}
+    >
+      <Listbox {...args}>
+        <ListboxOption value="acme/service-1" data-testid="unselected">
+          acme/service-1
+        </ListboxOption>
+        <ListboxOption value="acme/service-2">acme/service-2</ListboxOption>
+        <ListboxOption value="acme/service-3">acme/service-3</ListboxOption>
+      </Listbox>
+    </Box>
+  ),
+  play: async ({ canvas }) => {
+    const selected = canvas.getByRole("option", { name: "acme/service-2" });
+    const unselected = canvas.getByTestId("unselected");
+    const style = getComputedStyle(selected);
+    const input = trustedInput();
+
+    if (input !== null) {
+      await input.hoverByTestId("unselected");
+      await waitFor(() => expect(unselected.matches(":hover")).toBe(true));
+      await waitForTransitions(unselected);
+      await expect(getComputedStyle(unselected).backgroundColor).toBe("rgba(0, 0, 0, 0)");
+    }
+
+    await expect(getComputedStyle(selected, "::before").width).toBe("0px");
+    await expect(style.paddingInlineStart).toBe(style.paddingBlockStart);
+    await expect(style.borderTopLeftRadius).toBe(style.getPropertyValue("--sui-radius-lg").trim());
+    await expect(textContrast(selected)).toBeGreaterThanOrEqual(4.5);
+    await expect(textContrast(unselected)).toBeGreaterThanOrEqual(4.5);
   },
 };
 

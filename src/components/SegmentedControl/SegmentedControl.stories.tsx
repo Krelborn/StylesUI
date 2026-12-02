@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import type { ControlSize } from "../../forms";
+import { withCustomProperties } from "../../layout";
 import { borderContrast, focusRingContrast, resolvedColor, textContrast } from "../../test/colorContrast";
+import { Box } from "../Box";
 import { Button } from "../Button";
 import { Cluster } from "../Cluster";
 import { Stack } from "../Stack";
@@ -284,6 +286,53 @@ export const WithError: Story = {
     await expect(group).toHaveAccessibleDescription("Choose an appearance");
     await expect(getComputedStyle(track).borderTopColor).toBe(resolvedColor(track, "var(--sui-color-danger-text)"));
     await expect(borderContrast(track)).toBeGreaterThanOrEqual(3);
+  },
+};
+
+/**
+ * `--sui-segmented-control-bg`, `--sui-segmented-control-border` and the `--sui-segment-selected-*` tokens, set on an
+ * ancestor, restyle every control inside it: here a tinted track with no visible border, and a selected segment raised
+ * on a shadow in the field colour with body text
+ */
+export const RestyledTrack: Story = {
+  render: (args) => (
+    <Box
+      style={withCustomProperties(
+        {
+          "--sui-segment-selected-bg": "var(--sui-color-field)",
+          "--sui-segment-selected-fg": "var(--sui-color-text)",
+          "--sui-segment-selected-shadow": "0 1px 2px rgb(0 0 0 / 0.3)",
+          "--sui-segmented-control-bg": "var(--sui-color-secondary-subtle)",
+          "--sui-segmented-control-border": "var(--sui-color-secondary-subtle)",
+        },
+        undefined
+      )}
+    >
+      <SegmentedControl {...args}>
+        <Segment value="light">Light</Segment>
+        <Segment value="dark">Dark</Segment>
+        <Segment value="system">System</Segment>
+      </SegmentedControl>
+    </Box>
+  ),
+  play: async ({ canvas }) => {
+    const system = canvas.getByRole("radio", { name: "System" });
+    const systemText = canvas.getByText("System");
+    const track = trackOf(system);
+    const tint = resolvedColor(track, "var(--sui-color-secondary-subtle)");
+
+    await Promise.all(system.getAnimations().map((animation) => animation.finished));
+    await expect(getComputedStyle(track).backgroundColor).toBe(tint);
+    await expect(getComputedStyle(track).borderTopColor).toBe(tint);
+    await expect(getComputedStyle(system).backgroundColor).toBe(resolvedColor(track, "var(--sui-color-field)"));
+    await expect(getComputedStyle(system).boxShadow).toBe("rgba(0, 0, 0, 0.3) 0px 1px 2px 0px");
+    await expect(getComputedStyle(systemText).color).toBe(resolvedColor(systemText, "var(--sui-color-text)"));
+    await expect(textContrast(systemText, "var(--sui-color-field)")).toBeGreaterThanOrEqual(4.5);
+    await expect(textContrast(canvas.getByText("Dark"))).toBeGreaterThanOrEqual(4.5);
+
+    await userEvent.tab();
+    await expect(system).toHaveFocus();
+    await expect(focusRingContrast(system)).toBeGreaterThanOrEqual(3);
   },
 };
 

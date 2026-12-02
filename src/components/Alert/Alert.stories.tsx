@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
 import { childrenArgType } from "../../docs/argTypes";
-import { focusRingContrast, textContrast } from "../../test/colorContrast";
+import { withCustomProperties } from "../../layout";
+import { focusRingContrast, resolvedColor, textContrast } from "../../test/colorContrast";
 import { Box } from "../Box";
 import { Link } from "../Link";
 import { Stack } from "../Stack";
@@ -89,6 +90,45 @@ export const Tones: Story = {
       await expect(width).toBeGreaterThanOrEqual(16);
       await expect(height).toBe(width);
     }
+  },
+};
+
+/**
+ * `--sui-alert-border-color` and `--sui-alert-border-width`, set on an ancestor, restyle the border of every alert
+ * inside it: here a neutral border, and no border at all. `--sui-alert-bg` is declared by each tone, so it is set on the
+ * alert itself, here to the surface colour, on which the tone's title and icon keep their contrast.
+ */
+export const RestyledBorder: Story = {
+  render: () => (
+    <Stack>
+      <Box style={withCustomProperties({ "--sui-alert-border-color": "var(--sui-color-border)" }, undefined)}>
+        <Alert
+          style={withCustomProperties({ "--sui-alert-bg": "var(--sui-color-surface)" }, undefined)}
+          title="Checks passed"
+          tone="success"
+          data-testid="neutral-border"
+        >
+          All 12 checks passed on the latest commit.
+        </Alert>
+      </Box>
+      <Box style={withCustomProperties({ "--sui-alert-border-width": "0px" }, undefined)}>
+        <Alert title="Review requested" tone="info" data-testid="no-border">
+          You were asked to review this pull request.
+        </Alert>
+      </Box>
+    </Stack>
+  ),
+  play: async ({ canvas }) => {
+    const neutral = canvas.getByTestId("neutral-border");
+    const borderless = canvas.getByTestId("no-border");
+
+    await expect(getComputedStyle(neutral).borderTopColor).toBe(resolvedColor(neutral, "var(--sui-color-border)"));
+    await expect(getComputedStyle(neutral).backgroundColor).toBe(resolvedColor(neutral, "var(--sui-color-surface)"));
+    await expect(getComputedStyle(borderless).borderTopWidth).toBe("0px");
+    await expect(textContrast(canvas.getByText("Checks passed"))).toBeGreaterThanOrEqual(4.5);
+    await expect(textContrast(canvas.getByText("All 12 checks passed on the latest commit."))).toBeGreaterThanOrEqual(
+      4.5
+    );
   },
 };
 

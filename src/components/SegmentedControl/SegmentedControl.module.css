@@ -9,8 +9,10 @@
   gap: var(--sui-segmented-control-inset);
   padding: var(--sui-segmented-control-inset);
   padding-block-end: calc(var(--sui-segmented-control-inset) + var(--sui-segmented-control-depth));
-  border: var(--sui-border-width, 1px) solid var(--sui-color-input-border, #6b7280);
+  /* The track's colours and the --sui-segment-selected-* tokens are never declared, so an ancestor can set them */
+  border: var(--sui-border-width, 1px) solid var(--sui-segmented-control-border, var(--sui-color-input-border, #6b7280));
   border-radius: var(--sui-radius-control, 4px);
+  background-color: var(--sui-segmented-control-bg, transparent);
 }
 
 .track[data-size="sm"] {
@@ -72,8 +74,11 @@
 /* A spring on the way out would overshoot, so only checking bounces */
 .input:checked {
   border-color: var(--sui-color-control-border, transparent);
-  background-color: var(--sui-color-primary, #2563eb);
-  box-shadow: 0 var(--sui-segmented-control-depth, var(--sui-control-depth, 0px)) 0 var(--sui-color-shadow, transparent);
+  background-color: var(--sui-segment-selected-bg, var(--sui-color-primary, #2563eb));
+  box-shadow: var(
+    --sui-segment-selected-shadow,
+    0 var(--sui-segmented-control-depth, var(--sui-control-depth, 0px)) 0 var(--sui-color-shadow, transparent)
+  );
   transition:
     background-color 120ms ease,
     border-color 120ms ease,
@@ -81,7 +86,7 @@
 }
 
 .input:checked + .text {
-  color: var(--sui-color-on-primary, #fff);
+  color: var(--sui-segment-selected-fg, var(--sui-color-on-primary, #fff));
 }
 
 .input:focus-visible {

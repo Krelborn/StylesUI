@@ -60,6 +60,7 @@
         "RadioGroup": "fieldset",
         "RefreshIcon": "svg",
         "RemoveIcon": "svg",
+        "SearchIcon": "svg",
         "Segment": "input",
         "SegmentedControl": "fieldset",
         "SendIcon": "svg",

@@ -8,7 +8,9 @@
   align-items: flex-start;
   gap: var(--sui-space-3, 0.75rem);
   padding: var(--sui-space-4, 1rem);
-  border: var(--sui-border-width, 1px) solid var(--sui-alert-accent);
+  /* The border tokens are never declared, so an ancestor can set them for every alert inside it */
+  border: var(--sui-alert-border-width, var(--sui-border-width, 1px)) solid
+    var(--sui-alert-border-color, var(--sui-alert-accent));
   border-radius: var(--sui-radius-md, 4px);
   background-color: var(--sui-alert-bg);
   color: var(--sui-color-text, #111827);
