@@ -135,6 +135,10 @@ To add a standard, add the document under `docs/standards/` and a rule in `.clau
 
 `docs/specs/` is where specs live, however they are written: one file per feature, `<YYYY-MM-DD>-<slug>.md`, dated from when the spec was written and listed in `docs/specs/README.md`. A spec a tool writes elsewhere, such as the root `SPEC.md` of the agent-skills `spec-driven-development` workflow, is moved there by the PR that builds the feature, so `main` never has a spec at the root. Plans and task lists, such as that workflow's `tasks/plan.md` and `tasks/todo.md`, are needed only while building, so `tasks/` is gitignored and never committed.
 
+## Software factory
+
+`.factory/` is the project contract of the software factory (`CompiledCreations/factory`, `docs/project-contract.md`), which builds issues in this repo and opens pull requests. `project.json` tells it how to set up and start the app it validates against, which is Storybook on a port the factory picks (`$PORT`). `skills/acceptance/SKILL.md` tells its validator how to open stories and which checks to run. The factory reads the skill from the default branch, so a change to it takes effect only once merged. The factory commits plans under `.factory/plans/` on its branches, so `.oxfmtrc.json` ignores `.factory/**`; keep any other check that scans files away from it too.
+
 ---
 
 <!-- fallow:setup-hooks:start -->

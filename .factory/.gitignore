@@ -1,0 +1,9 @@
+# Factory artefacts stay out of source control unless they are listed here.
+*
+!.gitignore
+!plans/
+!plans/*.md
+!project.json
+!skills/
+!skills/*/
+!skills/*/SKILL.md

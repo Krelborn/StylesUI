@@ -1,0 +1,6 @@
+{
+  "setup": ["pnpm install --frozen-lockfile", "pnpm exec playwright install chromium"],
+  "start": "pnpm exec storybook dev --port $PORT --exact-port --ci --no-version-updates --disable-telemetry",
+  "ready": { "url": "http://localhost:$PORT/index.json", "timeoutSeconds": 180 },
+  "validation": { "driver": "web", "baseUrl": "http://localhost:$PORT" }
+}
