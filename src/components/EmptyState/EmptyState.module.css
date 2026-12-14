@@ -1,0 +1,29 @@
+.emptyState {
+  font-family: var(--sui-font-body, system-ui, sans-serif);
+  font-size: var(--sui-font-size-md, 1rem);
+  font-weight: var(--sui-font-weight-regular, 400);
+  line-height: var(--sui-line-height-normal, 1.5);
+  overflow-wrap: anywhere;
+}
+
+.title,
+.description {
+  color: var(--sui-color-text-muted, #4b5563);
+}
+
+/* With more than a title, the title reads as Heading size="lg", so a Heading passed as the title looks the same */
+.emptyState[data-detailed] .title {
+  color: inherit;
+  font-family: var(--sui-font-heading, system-ui, sans-serif);
+  font-size: var(--sui-font-size-lg, 1.125rem);
+  font-weight: var(--sui-font-weight-bold, 700);
+  line-height: var(--sui-line-height-tight, 1.25);
+}
+
+.description {
+  margin-block-start: var(--sui-space-2, 0.5rem);
+}
+
+.action {
+  margin-block-start: var(--sui-space-4, 1rem);
+}
