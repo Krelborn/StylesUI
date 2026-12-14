@@ -1,0 +1,7 @@
+.emptyState {
+  font-family: var(--sui-font-body, system-ui, sans-serif);
+  font-size: var(--sui-font-size-md, 1rem);
+  font-weight: var(--sui-font-weight-regular, 400);
+  line-height: var(--sui-line-height-normal, 1.5);
+  overflow-wrap: anywhere;
+}

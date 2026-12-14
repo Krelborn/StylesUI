@@ -32,6 +32,8 @@ export { Cover } from "./components/Cover";
 export type { CoverProps } from "./components/Cover";
 export { Divider } from "./components/Divider";
 export type { DividerOrientation, DividerProps } from "./components/Divider";
+export { EmptyState } from "./components/EmptyState";
+export type { EmptyStateProps } from "./components/EmptyState";
 export { Field } from "./components/Field";
 export type { FieldElement, FieldProps } from "./components/Field";
 export { Fieldset } from "./components/Fieldset";
