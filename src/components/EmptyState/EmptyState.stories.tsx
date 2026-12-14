@@ -36,6 +36,16 @@ export const TitleOnly: Story = {
     await expect(isSameColor(title, style.color, "var(--sui-color-text-muted)")).toBe(true);
     await expect(parseFloat(style.fontSize)).toBe(resolvedLength(title, "var(--sui-font-size-md)"));
     await expect(Number(style.fontWeight)).toBeLessThanOrEqual(400);
+    // The body font and normal line height, resolved on a probe inside the title, so it shares the title's font size
+    const probe = document.createElement("span");
+    probe.style.fontFamily = "var(--sui-font-body)";
+    probe.style.lineHeight = "var(--sui-line-height-normal)";
+    title.append(probe);
+    const probeStyle = getComputedStyle(probe);
+    const [bodyFamily, normalLineHeight] = [probeStyle.fontFamily, probeStyle.lineHeight];
+    probe.remove();
+    await expect(style.fontFamily).toBe(bodyFamily);
+    await expect(style.lineHeight).toBe(normalLineHeight);
     await expect(Math.abs(title.getBoundingClientRect().height - parseFloat(style.lineHeight))).toBeLessThanOrEqual(1);
     await expect(root.getBoundingClientRect().height).toBe(title.getBoundingClientRect().height);
     await expect(getComputedStyle(root).paddingBlockStart).toBe("0px");
