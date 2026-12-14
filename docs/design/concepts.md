@@ -154,6 +154,10 @@ Every descendant rule is `:where(.prose)`, or a variant of it such as `:where(.p
 
 Code is inline code in the monospace font on the sunken colour, the look Prose gives a raw `code`. It wraps a long value rather than push its column wider. Kbd is a key: the same font and sunken colour with a border whose bottom edge is twice as thick, so a shortcut reads as keys rather than as code. Write a combination as one Kbd per key. Prose draws a raw `kbd` with Kbd's declarations, and a unit test keeps the two identical.
 
+### Empty states
+
+With a title alone, an EmptyState is one line of muted body text, the look of a muted Text. With a description or an action, the title takes Heading `size="lg"`'s look in the surrounding text colour, the description is muted, and the action follows. The title is not a heading: a `Heading size="lg"` given as a detailed empty state's title looks the same and adds it to the outline, while a title-only empty state takes text. It sets no alignment or width, so `Cover` and `Center` place it in a pane, and it has no role.
+
 ### Alerts and badges
 
 Alert and Badge use the status grades. An Alert draws its border, icon and title in `--sui-color-<status>-text` on `--sui-color-<status>-subtle`, with body text in `--sui-color-text`. Each tone declares `--sui-alert-bg` and `--sui-alert-accent` on the alert, so they are set on the alert itself. Its border reads `--sui-alert-border-width` (`--sui-border-width`) and `--sui-alert-border-color` (`--sui-alert-accent`) without declaring them, so an ancestor can give every alert inside it a neutral border or none. A subtle Badge is `<tone>-subtle` with `<tone>-text`, and a solid Badge is the fill with its `on-*` colour. The primary Badge uses `primary` and `primary-subtle`, and the neutral Badge uses `secondary` and `secondary-subtle`. Alert sets no role, so it is read in place; the docs show `role="alert"` for an error raised by an action and `aria-live="polite"` for a quiet update.

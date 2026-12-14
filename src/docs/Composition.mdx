@@ -98,36 +98,38 @@ element, such as rendered markdown. Components and prose mix, with these rules:
 
 ## Empty states
 
-StylesUI has no empty-state component, because the layout components already make one. When a list or a pane has
-nothing to show, say so with a heading and a sentence of muted text. When the user can do something about it, add an
-action:
+`EmptyState` says that a list or a pane has nothing to show. It takes a `title`, an optional `description` and an
+optional `action`:
 
-- `Cover` with `minimumHeight="100%"` centres the message vertically in its pane, which needs a set height, such as a
-  flex or grid item or a fixed `blockSize`;
+- with only a title it is one line of muted text, so it replaces a plain "nothing here" message;
+- with a description it adds a sentence of muted text below a bold title;
+- with an action, such as a `Button`, it adds the next step below the description.
+
+It sets no alignment or width, so the layout components place it. To centre it in a pane:
+
+- `Cover` with `minimumHeight="100%"` centres it vertically, which needs a set height, such as a flex or grid item or a
+  fixed `blockSize`;
 - `Center` with `intrinsic={true}` and `width="prose"` centres it horizontally at a readable width, and
-  `textAlign: "center"` centres its lines;
-- a `Stack` with `align="center"` holds the `Heading`, the muted `Text` and the action.
+  `textAlign: "center"` centres its lines.
 
 ```tsx
 <Cover minimumHeight="100%">
   <Center intrinsic={true} style={{ textAlign: "center" }} width="prose">
-    <Stack align="center" gap={2}>
-      <Heading level={2} size="lg">
-        No pull requests yet
-      </Heading>
-      <Text as="p" tone="muted">
-        Connect a repository to see the pull requests waiting for your review.
-      </Text>
-      <Button>Connect a repository</Button>
-    </Stack>
+    <EmptyState
+      action={<Button>Connect a repository</Button>}
+      description="Connect a repository to see the pull requests waiting for your review."
+      title="No pull requests yet"
+    />
   </Center>
 </Cover>
 ```
 
 <Canvas of={EmptyStateStories.WithAction} />
 
-Choose the heading level from where the empty state sits in the page outline, as for any heading. An empty state in
-a pane under a level 2 heading takes level 3. `size` keeps it the same size whatever its level.
+The title is text, not a heading, so it adds nothing to the page outline. To put a title with a description or an action
+in the outline, pass a `Heading` with `size="lg"` as the `title`, at the level that follows from where the empty state
+sits: an empty state in a pane under a level 2 heading takes level 3. It looks the same. A title-only empty state is the
+plain muted line, so it takes text.
 
 <Canvas of={EmptyStateStories.NoResults} />
 

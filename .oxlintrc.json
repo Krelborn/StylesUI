@@ -26,6 +26,7 @@
         "Counter": "span",
         "DeleteIcon": "svg",
         "Divider": "hr",
+        "EmptyState": "div",
         "Fieldset": "fieldset",
         "IconButton": "button",
         "InfoIcon": "svg",
